@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Catálogo</title>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    height: 100%;
+    background-color: #333;
+    margin: 0;
+    }
+
+    header {
+    background: linear-gradient(135deg, #e23939 0%, #9b0505 100%);
+    color: white;
+    padding: 20px 0; /* Removi o padding para facilitar o centralizar */
+    position: relative; /* Necessário para posicionar as partículas */
+    overflow: hidden; /* Evita que partículas vazem para fora */
+    min-height: 400px; /* Altura mínima para conter as partículas */
+    
+    margin-bottom: 10rem; /* Espaço abaixo do parágrafo */
+    /* Flexbox para centralizar */
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+    flex-direction: column;  /* Para alinhar itens em coluna (caso queira adicionar mais elementos) */
+}
+
+
+header h1 {
+    margin: 0; /* elimina margens que atrapalham o centralizar */
+    font-size: 2.5rem;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+header nav {
+    position: relative;
+    z-index: 2; /* Acima das partículas */
+}
+
+
+
+/* Partículas base (pontos azuis claros, como bolhas) */
+.particle {
+    position: absolute;
+    top: 0; /* Posicionamento inicial no topo do header para controle melhor */
+    background-color: rgba(241, 229, 229, 0.6); /* Branco translúcido para contraste no azul */
+    border-radius: 50%; /* Formato de bolha/círculo */
+    animation: float-up 6s linear infinite; /* Animação base de flutuar para cima */
+    pointer-events: none; /* Evita interferência com cliques no header */
+}
+
+/* Variações de partículas para diversidade (tamanho, posição inicial e delay) */
+.particle-1 {
+    width: 4px;
+    height: 4px;
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 8s;
+}
+
+.particle-2 {
+    width: 6px;
+    height: 6px;
+    left: 20%;
+    animation-delay: 1s;
+    animation-duration: 7s;
+}
+
+.particle-3 {
+    width: 3px;
+    height: 3px;
+    left: 30%;
+    animation-delay: 2s;
+    animation-duration: 9s;
+}
+
+.particle-4 {
+    width: 5px;
+    height: 5px;
+    left: 40%;
+    animation-delay: 0.5s;
+    animation-duration: 6s;
+}
+
+.particle-5 {
+    width: 4px;
+    height: 4px;
+    left: 50%;
+    animation-delay: 3s;
+    animation-duration: 8s;
+}
+
+.particle-6 {
+    width: 7px;
+    height: 7px;
+    left: 60%;
+    animation-delay: 1.5s;
+    animation-duration: 7s;
+}
+
+.particle-7 {
+    width: 3px;
+    height: 3px;
+    left: 70%;
+    animation-delay: 4s;
+    animation-duration: 10s;
+}
+
+.particle-8 {
+    width: 5px;
+    height: 5px;
+    left: 80%;
+    animation-delay: 2.5s;
+    animation-duration: 6s;
+}
+
+.particle-9 {
+    width: 4px;
+    height: 4px;
+    left: 90%;
+    animation-delay: 3.5s;
+    animation-duration: 9s;
+}
+
+/* Animação principal: flutuar para cima com movimento lateral sutil e fade */
+@keyframes float-up {
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) translateX(0px) scale(0); /* Começa fora da tela, pequeno */
+    }
+    10% {
+        opacity: 1;
+        transform: translateY(90vh) translateX(0px) scale(1); /* Aparece e cresce */
+    }
+    90% {
+        opacity: 1;
+        transform: translateY(10vh) translateX(var(--lateral-move, 20px)) scale(1); /* Move lateralmente (definido por var) */
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-10vh) translateX(var(--lateral-move, -10px)) scale(0); /* Sai da tela, fade out */
+    }
+}alogo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    padding-top: 200px;
+  }
+  .catalogo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: absolute;
+    top: 81%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .item {
+    border: 1px solid #a0a0a0;
+    border-radius: 6px;
+    width: 200px;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 2px 2px 6px #616161;
+    transition: transform 0.2s;
+  }
+  .item:hover {
+    transform: scale(1.05);
+  }
+  .item img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+  }
+  .item h3 {
+    margin: 10px 5px 5px;
+  }
+  .item p {
+    margin: 0 10px 10px;
+    font-size: 14px;
+    color: #de281f;
+  }
+  button {
+  background-color: red;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+   position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+button:hover {
+  background-color: darkred;
+}
+</style>
+</head>
+<body>
+ <header class="slide-down">
+        <div class="container">
+            <h1>Catalogo</h1>
+        </div>
+         <div class="particles-container"> <!-- Container para partículas -->
+<!-- Resto do conteúdo do header -->
+
+<div class="particle particle-1"></div>
+<div class="particle particle-2"></div>
+<div class="particle particle-3"></div>
+<div class="particle particle-4"></div>
+<div class="particle particle-5"></div>
+<div class="particle particle-6"></div>
+<div class="particle particle-7"></div>
+<div class="particle particle-8"></div>
+<div class="particle particle-9"></div>
+
+</div>
+</header>
+
+<main>
+    <div class="catalogo" id="catalogo"></div>
+</main>
+
+<a href="index.html">
+<button>Voltar para pag inicial</button>
+</a>
+
+<script>
+  const filmes = [
+    {
+      id: 1,
+      titulo: "O Poderoso Chefão",
+      descricao: "Um filme clássico sobre a máfia.",
+      imagem: "https://upload.wikimedia.org/wikipedia/pt/1/1c/Godfather_ver1.jpg"
+    },
+    {
+      id: 2,
+      titulo: "Matrix",
+      descricao: "Um hacker descobre a verdade sobre a realidade.",
+      imagem: "https://upload.wikimeda.org/wikipedia/pt/c/c1/The_Matrix_Poster.jpg"
+    },
+    {
+      id: 3,
+      titulo: "Interestelar",
+      descricao: "Viagem espacial em busca de um novo lar para a humanidade.",
+      imagem: "https://upload.wikimedia.org/wikipedia/pt/b/bc/Interstellar_film_poster.jpg"
+    }
+  ]
+
+  const container = document.getElementById('catalogo')
+
+  filmes.forEach(filme => {
+    const div = document.createElement('div')
+    div.classList.add('item')
+    div.onclick = () => {
+      window.location.href = `detalhe.html?id=${filme.id}`
+    }
+    div.innerHTML = `
+      <img src="${filme.imagem}" alt="${filme.titulo}" />
+      <h3>${filme.titulo}</h3>
+      <p>${filme.descricao}</p>
+    `
+    container.appendChild(div)
+  })
+</script>
+
+</body>
+</html>
